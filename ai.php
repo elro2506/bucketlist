@@ -38,7 +38,10 @@
             när man inte är en så kallad prompt-expert, och därför blev det en hel del missförstånd.
         </p>
         <p>Men om vi går till fördelarna så har jag haft en otroligt trevlig AI som agerat som ett bollplank som samlar all
-            fakta på ett och samma ställe och förklarar saker som jag kodar, när vissa källor inte alltid förklarar så tydligt.
+            fakta på ett och samma ställe och förklarar saker som jag kodar, när vissa källor inte alltid förklarar så tydligt. Jag har kunnat fokusera
+            på att utveckla mina kunskaper i stället för att behöva felsöka hela tiden eller lägga tid på att söka på 10 olika källor när jag bara
+            behöver få något litet förklarat. Med hjälp av AI upplever jag även att jag kunnat strukturera upp filer och förenkla min metod för att
+            förbereda mitt projekt för publicering.
         </p>
         <h3>Slutsats</h3>
         <p>Jag ser AI som en god kollega man kan bolla idéer och tankar med, som stöttar en och tydligen börjar kalla en för "bro", helt enkelt

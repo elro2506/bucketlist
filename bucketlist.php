@@ -1,19 +1,22 @@
 <?php
+//Hämtar klass och databas
 require_once "classes/Bucketlist.php";
-$db = new mysqli('localhost', 'root', '', 'bucketlist');
+require_once "/userhome/elro2506/config.local.php";
 if ($db->connect_errno > 0) {
-    die('Fel vid anslutning: ' . $db->connect_error);
+    die("Kunde inte ansluta till databasen");
 }
 
+//skapar ett objekt av klassen Bucketlist
 $bucketlist = new Bucketlist($db);
 
+//Tar emot och kontrollerar datan från formuläret innan det sparas
 if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["delete_id"])) {
     $name = trim($_POST["name"] ?? "");
     $description = trim($_POST["description"] ?? "");
     $priority = trim($_POST["priority"] ?? "");
 
     if ($name !== "" && $description !== "" && in_array($priority, ["1", "2", "3"], true)) {
-       $bucketlist->add($name, $description, $priority);
+        $bucketlist->add($name, $description, $priority);
         header("Location: bucketlist.php");
         exit;
     } else {
@@ -21,17 +24,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["delete_id"])) {
     }
 }
 
+//Kontrollerar om man vill radera en önskning
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
+    //Kontrollerar att id är ett heltal (INT)
     $id = filter_input(INPUT_POST, "delete_id", FILTER_VALIDATE_INT);
     if ($id !== false && $id !== null && $id > 0) {
-      $bucketlist->delete($id);
+        $bucketlist->delete($id);
 
+        //Laddar om sidan efter ändringen
         header("Location: bucketlist.php");
         exit;
     }
 }
 
-
+//Hämtar de sparade önskningarna från databasen
 $result = $bucketlist->getAll();
 ?>
 
@@ -53,11 +59,11 @@ $result = $bucketlist->getAll();
     </header>
     <main>
         <h1>Min bucketlist</h1>
-        <section class="bucketlist-items">
+        <div class="bucketlist-items">
             <?php
             while ($row = $result->fetch_assoc()) {
                 echo "<article>";
-                echo "<h3>" . htmlspecialchars($row['name']) . "</h3>";
+                echo "<h2>" . htmlspecialchars($row['name']) . "</h2>";
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
                 echo "<p>Prioritet: " . htmlspecialchars($row['priority']) . "</p>";
                 echo "<p>Tillagd: " . htmlspecialchars($row['created_at']) . "</p>";
@@ -68,7 +74,7 @@ $result = $bucketlist->getAll();
                 echo "</article>";
             }
             ?>
-        </section>
+        </div>
         <?php
         if (isset($error)) {
             echo "<p class='error'>" . htmlspecialchars($error) . "</p>";
