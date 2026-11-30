@@ -1,20 +1,19 @@
 <?php
+require_once "classes/Bucketlist.php";
 $db = new mysqli('localhost', 'root', '', 'bucketlist');
 if ($db->connect_errno > 0) {
     die('Fel vid anslutning: ' . $db->connect_error);
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$bucketlist = new Bucketlist($db);
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" && !isset($_POST["delete_id"])) {
     $name = trim($_POST["name"] ?? "");
     $description = trim($_POST["description"] ?? "");
     $priority = trim($_POST["priority"] ?? "");
 
     if ($name !== "" && $description !== "" && in_array($priority, ["1", "2", "3"], true)) {
-        $sql = "INSERT INTO bucketlist_items (name, description, priority) VALUES (?, ?, ?)";
-
-        $stmt = $db->prepare($sql);
-        $stmt->bind_param("ssi", $name, $description, $priority);
-        $stmt->execute();
+       $bucketlist->add($name, $description, $priority);
         header("Location: bucketlist.php");
         exit;
     } else {
@@ -22,10 +21,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete_id"])) {
+    $id = filter_input(INPUT_POST, "delete_id", FILTER_VALIDATE_INT);
+    if ($id !== false && $id !== null && $id > 0) {
+      $bucketlist->delete($id);
+
+        header("Location: bucketlist.php");
+        exit;
+    }
+}
 
 
-$sql = "SELECT * FROM bucketlist_items";
-$result = $db->query($sql);
+$result = $bucketlist->getAll();
 ?>
 
 <!DOCTYPE html>
@@ -54,6 +61,10 @@ $result = $db->query($sql);
                 echo "<p>" . htmlspecialchars($row['description']) . "</p>";
                 echo "<p>Prioritet: " . htmlspecialchars($row['priority']) . "</p>";
                 echo "<p>Tillagd: " . htmlspecialchars($row['created_at']) . "</p>";
+                echo "<form action='bucketlist.php' method='post'>";
+                echo "<input type='hidden' name='delete_id' value='" . (int)$row['id'] . "'>";
+                echo "<button type='submit'>Radera</button>";
+                echo "</form>";
                 echo "</article>";
             }
             ?>
