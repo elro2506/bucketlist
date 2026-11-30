@@ -30,7 +30,7 @@
             <li>Hjälp för att förstå och ordna kopplingen mellan PHP och MySQL.</li>
             <li>Sammanställa tillvägagångssättet för att koppla kod till mitt GitHub-repo då jag glömt några av stegen från föregående läsår.</li>
             <li>När jag utgått från inspelade föreläsningar och skrivit min kod utefter
-            den så har jag även bett AI titta igenom och lämna sina synpunkter på koden, och förklarat när det funnits något i koden jag inte förstått.</li>
+                den så har jag även bett AI titta igenom och lämna sina synpunkter på koden, och förklarat när det funnits något i koden jag inte förstått.</li>
         </ul>
         <h2>Fördelar och nackdelar med AI-användning</h2>
         <p>Om vi börjar med nackdelarna, så upptäckte jag att min AI i tidigt skede föreslog ändringar eller kod som var
@@ -47,7 +47,7 @@
         <p>Jag ser AI som en god kollega man kan bolla idéer och tankar med, som stöttar en och tydligen börjar kalla en för "bro", helt enkelt
             någon som ser till så att jag kan genomföra uppgiften på egen hand med med en hjälpande hand.
         </p>
-        
+
     </main>
     <footer>
         <div class="footer-size">

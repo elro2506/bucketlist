@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 
@@ -12,7 +11,7 @@
 <body>
     <header>
         <nav>
-          <?php include("menu.php"); ?>
+            <?php include("menu.php"); ?>
         </nav>
     </header>
     <main>
